@@ -24,14 +24,16 @@ const handleLogout = async () => {
 }
 
 const isActive = (path) => {
-  if (path === '/') return route.path === '/'
+  if (path === '/events') {
+    return route.path === '/events' || route.path.startsWith('/event/')
+  }
   return route.path === path || route.path.startsWith(`${path}/`)
 }
 
 const navItems = [
   {
     label: 'Events',
-    path: '/',
+    path: '/events',
     icon: Calendar
   },
   {

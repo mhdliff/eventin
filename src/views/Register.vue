@@ -44,8 +44,8 @@ const handleSubmit = async () => {
 
     if (data.session) {
       await syncSession(data.session)
-      // Participant diarahkan ke halaman utama
-      router.push('/')
+      // Participant diarahkan ke halaman katalog events
+      router.push('/events')
     } else {
       successMessage.value =
         'Account created! Please check your email to confirm your address before signing in.'

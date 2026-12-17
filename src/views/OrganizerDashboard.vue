@@ -97,7 +97,7 @@ const checkAuthAndRole = async () => {
 
   if (authState.user.role !== 'organizer') {
     alert('Akses ditolak: Halaman ini khusus Organizer.')
-    router.push('/')
+    router.push('/events')
     return false
   }
 

@@ -191,7 +191,7 @@ const getRemainingPercent = (session) => {
         </p>
 
         <router-link
-          to="/"
+          to="/events"
           class="inline-flex items-center gap-2 mt-5 text-sm font-semibold text-[#4688BD]"
         >
           <ArrowLeft class="w-4 h-4" />
@@ -206,7 +206,7 @@ const getRemainingPercent = (session) => {
       <!-- TOP NAVIGATION -->
       <header class="max-w-6xl mx-auto px-5 pt-7 pb-5">
         <router-link
-          to="/"
+          to="/events"
           class="inline-flex items-center gap-2 text-sm text-[#304B8E]/65 hover:text-[#4688BD] transition-colors"
         >
           <ArrowLeft class="w-4 h-4" />

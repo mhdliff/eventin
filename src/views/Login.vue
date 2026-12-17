@@ -25,7 +25,7 @@ const handleSubmit = async () => {
     }
 
     await syncSession(data.session)
-    router.push(authState.user?.role === 'organizer' ? '/organizer' : '/')
+    router.push(authState.user?.role === 'organizer' ? '/organizer' : '/events')
   } catch (err) {
     error.value = err?.message || 'Login failed. Please try again.'
   } finally {

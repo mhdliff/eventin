@@ -12,6 +12,7 @@ import {
   X
 } from 'lucide-vue-next'
 import { supabase } from '../lib/supabase'
+import { authState } from '../stores/auth'
 import eventBanner from '../assets/banner.jpeg'
 
 const PAGE_SIZE = 6
@@ -110,7 +111,19 @@ const clearFilters = () => {
           </span>
         </div>
 
-        <span class="text-[10px] tracking-[0.18em] uppercase text-[#304B8E]/50">
+        <div v-if="!authState.user" class="flex items-center gap-4 text-[11px] font-bold uppercase tracking-[0.14em]">
+          <router-link to="/" class="text-[#304B8E]/70 hover:text-[#304B8E] transition-colors">
+            Beranda
+          </router-link>
+          <router-link to="/login" class="text-[#4688BD] hover:text-[#304B8E] transition-colors">
+            Masuk
+          </router-link>
+          <router-link to="/register" class="px-3 py-1.5 bg-[#304B8E] text-[#F0EFE0] hover:bg-[#4688BD] transition-colors">
+            Daftar
+          </router-link>
+        </div>
+
+        <span v-else class="text-[10px] tracking-[0.18em] uppercase text-[#304B8E]/50">
           A world of experiences
         </span>
       </div>
