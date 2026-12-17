@@ -1,5 +1,5 @@
 import { createRouter, createWebHistory } from 'vue-router';
-import { authState } from '../stores/auth';
+import { authState, initAuth } from '../stores/auth';
 import Login from '../views/Login.vue';
 import Register from '../views/Register.vue';
 import EventList from '../views/EventList.vue';
@@ -22,12 +22,14 @@ const router = createRouter({
   routes,
 });
 
-router.beforeEach((to) => {
-  if (to.meta.requiresAuth && !authState.token) {
+router.beforeEach(async (to) => {
+  await initAuth();
+
+  if (to.meta.requiresAuth && !authState.session) {
     return '/login';
   }
-  if (to.meta.guest && authState.token) {
-    return '/';
+  if (to.meta.guest && authState.session) {
+    return authState.user?.role === 'organizer' ? '/organizer' : '/';
   }
   if (to.meta.role && authState.user?.role !== to.meta.role) {
     return '/';
